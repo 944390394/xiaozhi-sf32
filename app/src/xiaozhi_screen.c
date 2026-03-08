@@ -564,9 +564,10 @@ void show_startup_animation(void)
     lv_obj_center(g_startup_img); // 居中显示
     lv_obj_set_style_img_opa(g_startup_img, LV_OPA_0, 0); // 初始完全透明
     
-    // 设置图片大小 - 针对200×102分辨率的logo优化
+    // 开机 logo 显示尺寸：可改为更大以适配高分辨率 logo（如 280×240 屏可用 260×130）
+    // startup_logo.png 无编译尺寸上限，仅受 ROM3_IMG 空间限制，建议不超过屏幕分辨率
     float g_scale = get_scale_factor();
-    lv_obj_set_size(g_startup_img, SCALE_DPX(180), SCALE_DPX(92)); // 宽180dp，高92dp
+    lv_obj_set_size(g_startup_img, SCALE_DPX(260), SCALE_DPX(130)); // 宽260dp，高130dp（原 180×92）
     lv_img_set_zoom(g_startup_img, (int)(LV_SCALE_NONE * g_scale)); // 根据缩放因子缩放
     
     // 确保启动画面在最顶层
